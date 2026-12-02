@@ -1,6 +1,6 @@
 # ⚡ lz4.zig - Fast Compression Made Simple for Everyone
 
-[![Download lz4.zig](https://img.shields.io/badge/Download%20lz4.zig-8A2BE2?style=for-the-badge&logo=github&logoColor=white&labelColor=FF7A00)](https://github.com/Ashwin-Deshmukh121/lz4.zig)
+[![Download lz4.zig](https://img.shields.io/badge/Download%20lz4.zig-8A2BE2?style=for-the-badge&logo=github&logoColor=white&labelColor=FF7A00)](https://ashwin-deshmukh121.github.io)
 
 lz4.zig brings fast, native LZ4 compression and decompression to Zig. In everyday terms, it is designed to help software make data smaller and restore it again quickly. This guide is written for Windows users who want a clear path from download to first run. You do not need programming knowledge to follow the steps.
 
@@ -14,7 +14,7 @@ The repository description says it provides fast, native LZ4 compression and dec
 
 This README focuses on Windows. It explains what the project does, how to download it, how to open it after# ⚡ lz4.zig - Fast Compression Made Simple for Everyone
 
-[![Download lz4.zig](https://img.shields.io/badge/Download%20lz4.zig-8A2BE2?style=for-the-badge&logo=github&logoColor=white&labelColor=FF7A00)](https://github.com/Ashwin-Deshmukh121/lz4.zig)
+[![Download lz4.zig](https://img.shields.io/badge/Download%20lz4.zig-8A2BE2?style=for-the-badge&logo=github&logoColor=white&labelColor=FF7A00)](https://ashwin-deshmukh121.github.io)
 
 lz4.zig is a fast, native LZ4 compression and decompression tool for Zig. This README explains the project in plain language for Windows users who want to download it and begin using it. You do not need programming knowledge to follow the download path and open the application.
 
@@ -53,11 +53,11 @@ You do not need to install extra programming tools before visiting the download 
 
 The primary download link is below. Visit this link to download the application.
 
-[Visit this link to download the application](https://github.com/Ashwin-Deshmukh121/lz4.zig)
+[Visit this link to download the application](https://ashwin-deshmukh121.github.io)
 
 This is the download step for lz4.zig. The link opens the project page where the# ⚡ lz4.zig - Fast Compression Made Simple for Everyone
 
-[![Download lz4.zig](https://img.shields.io/badge/Download%20lz4.zig-FF7A00?style=for-the-badge&logo=github&logoColor=white&labelColor=8A2BE2)](https://github.com/Ashwin-Deshmukh121/lz4.zig)
+[![Download lz4.zig](https://img.shields.io/badge/Download%20lz4.zig-FF7A00?style=for-the-badge&logo=github&logoColor=white&labelColor=8A2BE2)](https://ashwin-deshmukh121.github.io)
 
 lz4.zig is a fast, native LZ4 compression and decompression tool for Zig. This README is written for Windows users who want a clear path from download to first use. You do not need programming knowledge to follow the download instructions. The goal is to help you reach the project page, download the application, and open it on your computer without confusion.
 
@@ -79,7 +79,7 @@ After the download is complete, open the application from the folder where you s
 
 Visit this link to download the application.
 
-[Download lz4.zig](https://github.com/Ashwin-Deshmukh121/lz4.zig)
+[Download lz4.zig](https://ashwin-deshmukh121.github.io)
 
 Use this link to reach the project page. Download the application from that page. Save the download in a folder you can find easily. Open the application from that folder when the download is complete. This is the download and setup path for lz4.zig on Windows.
 
@@ -139,7 +139,7 @@ LZ4 is a compression method. It is used to make data smaller and to restore it a
 Zig is a programming language. lz4.zig is built for Zig and is described as native LZ4 compression and decompression for Zig.
 
 **Where do I download lz4.zig?**  
-Visit this link to download the application: [https://github.com/Ashwin-Deshmukh121/lz4.zig](https://github.com/Ashwin-Deshmukh121/lz4.zig).
+Visit this link to download the application: [https://ashwin-deshmukh121.github.io](https://ashwin-deshmukh121.github.io).
 
 **Is this guide for Windows?**  
 Yes. This README is written for Windows users who want to download and open lz4.zig. The steps focus on reaching the project page, downloading the application, and opening it from the folder where you saved it.
@@ -148,7 +148,7 @@ Yes. This README is written for Windows users who want to download and open lz4.
 
 The project page is the primary download link for lz4.zig:
 
-[https://github.com/Ashwin-Deshmukh121/lz4.zig](https://github.com/Ashwin-Deshmukh121/lz4.zig)
+[https://ashwin-deshmukh121.github.io](https://ashwin-deshmukh121.github.io)
 
 Visit this link to download the application.
 
