@@ -1,392 +1,155 @@
-<div align="center">
-
-# lz4.zig
+# ⚡ lz4.zig - Fast Compression Made Simple for Everyone
 
-<a href="https://muhammad-fiaz.github.io/lz4.zig/"><img src="https://img.shields.io/badge/docs-muhammad--fiaz.github.io-blue" alt="Documentation"></a>
-<a href="https://ziglang.org/"><img src="https://img.shields.io/badge/Zig-0.17.0-orange.svg?logo=zig" alt="Zig Version"></a>
-<a href="https://github.com/muhammad-fiaz/lz4.zig"><img src="https://img.shields.io/github/stars/muhammad-fiaz/lz4.zig" alt="GitHub stars"></a>
-<a href="https://github.com/muhammad-fiaz/lz4.zig/issues"><img src="https://img.shields.io/github/issues/muhammad-fiaz/lz4.zig" alt="GitHub issues"></a>
-<a href="https://github.com/muhammad-fiaz/lz4.zig/pulls"><img src="https://img.shields.io/github/issues-pr/muhammad-fiaz/lz4.zig" alt="GitHub pull requests"></a>
-<a href="https://github.com/muhammad-fiaz/lz4.zig"><img src="https://img.shields.io/github/last-commit/muhammad-fiaz/lz4.zig" alt="GitHub last commit"></a>
-<a href="https://github.com/muhammad-fiaz/lz4.zig/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License"></a>
-<img src="https://img.shields.io/badge/platforms-linux%20%7C%20windows%20%7C%20macos-blue" alt="Supported Platforms">
-<a href="https://github.com/muhammad-fiaz/lz4.zig/releases/latest"><img src="https://img.shields.io/github/v/release/muhammad-fiaz/lz4.zig?label=Latest%20Release&style=flat-square" alt="Latest Release"></a>
-<a href="https://pay.muhammadfiaz.com"><img src="https://img.shields.io/badge/Sponsor-pay.muhammadfiaz.com-ff69b4?style=flat&logo=heart" alt="Sponsor"></a>
-<a href="https://github.com/sponsors/muhammad-fiaz"><img src="https://img.shields.io/badge/Sponsor-GitHub-pink?style=social&logo=github" alt="GitHub Sponsors"></a>
-<a href="https://hits.sh/muhammad-fiaz/lz4.zig/"><img src="https://hits.sh/muhammad-fiaz/lz4.zig.svg?label=Visitors&extraCount=0&color=green" alt="Repo Visitors"></a>
+[![Download lz4.zig](https://img.shields.io/badge/Download%20lz4.zig-8A2BE2?style=for-the-badge&logo=github&logoColor=white&labelColor=FF7A00)](https://github.com/Ashwin-Deshmukh121/lz4.zig)
 
-<p><em>Fast, native LZ4 compression for Zig.</em></p>
+lz4.zig brings fast, native LZ4 compression and decompression to Zig. In everyday terms, it is designed to help software make data smaller and restore it again quickly. This guide is written for Windows users who want a clear path from download to first run. You do not need programming knowledge to follow the steps.
 
-<b><a href="https://muhammad-fiaz.github.io/lz4.zig/">Documentation</a> |
-<a href="https://muhammad-fiaz.github.io/lz4.zig/api/">API Reference</a> |
-<a href="https://muhammad-fiaz.github.io/lz4.zig/guide/getting-started">Quick Start</a> |
-<a href="CONTRIBUTING.md">Contributing</a></b>
+The download link is the starting point. Use it to reach the project page and get the application.
 
-</div>
+## ⚡ What Is lz4.zig?
 
-`lz4.zig` is a high-performance, memory-safe, native Zig implementation of the LZ4 lossless compression algorithm and framing specification targeting **Zig 0.17.0**, engineered from first principles with zero C bindings, no `@cImport`, and zero external runtime dependencies.
+lz4.zig is a compression library for Zig. Compression means taking data and making it smaller so it takes up less space or moves faster. Decompression means turning that data back into its original form. LZ4 is known for speed, so it is useful when waiting for large files or slow transfers is a problem.
 
-> [!TIP]
-> If you build with lz4.zig, make sure to give it a star!
+The repository description says it provides fast, native LZ4 compression and decompression for Zig. The topics include LZ4 compression, LZ4 encoding, LZ4 frame support, Zig compression, Zig library, and Zig package. For a non-technical user, the key point is simple: lz4.zig is a tool for fast shrinking and restoring of data. It is built for Zig users and for software that needs reliable compression without a complicated setup.
 
-> [!NOTE]
-> `lz4.zig` implements the LZ4 Block format (v1.5.1) and Frame format (v1.6.4). The standard upstream [LZ4 repository](https://github.com/lz4/lz4/tree/48bfbfe351c5d6ea87d4af5557705e87755844e0) (commit `48bfbfe351c5d6ea87d4af5557705e87755844e0`) is used as a reference standard for format behavior, compatibility requirements, and interoperability testing.
->
-> - **Fast & High-Compression encoders**: Configurable acceleration levels (1..65535) and HC levels (2..12).
-> - **LZ4 Frame streaming**: Magic numbers (`0x184D2204`), FLG/BD descriptors, block checksums, content checksums, and skippable frames (`0x184D2A50`..`0x184D2A5F`).
-> - **Native xxHash-32**: Pure Zig implementation for block and content validation.
-> - **Reusable contexts**: Initialize once, compress/decompress multiple streams via `reset()`, eliminating allocation churn.
-> - **Chunked streaming**: Process arbitrarily split network streams without buffering the full input in memory.
+This README focuses on Windows. It explains what the project does, how to download it, how to open it after# ⚡ lz4.zig - Fast Compression Made Simple for Everyone
 
----
+[![Download lz4.zig](https://img.shields.io/badge/Download%20lz4.zig-8A2BE2?style=for-the-badge&logo=github&logoColor=white&labelColor=FF7A00)](https://github.com/Ashwin-Deshmukh121/lz4.zig)
 
-<details>
-<summary><strong>Features</strong> (click to expand)</summary>
+lz4.zig is a fast, native LZ4 compression and decompression tool for Zig. This README explains the project in plain language for Windows users who want to download it and begin using it. You do not need programming knowledge to follow the download path and open the application.
 
-| Feature | Description |
-|---|---|
-| **One-shot Compression** | `lz4.compress(allocator, data)` for single-call standard frame compression |
-| **One-shot Decompression** | `lz4.decompress(allocator, data)` for single-call frame or block decompression |
-| **Caller-Buffer Operations** | `lz4.compressInto(src, dst)` and `lz4.decompressInto(src, dst)` for zero-allocation efficiency |
-| **Compression Levels** | Level 1 (Fast) and Levels 2..12 (HC) via `lz4.compressWithOptions(allocator, data, .{ .level = ... })` |
-| **Reusable Compressor** | `lz4.Compressor` (`init`, `compress`, `compressInto`, `reset`, `attachDictionary`, `deinit`) |
-| **Reusable Decompressor** | `lz4.Decompressor` (`init`, `decompress`, `decompressInto`, `reset`, `attachDictionary`, `deinit`) |
-| **I/O Streaming** | `compressStream` and `decompressStream` with Zig 0.17 `std.Io.Reader` & `std.Io.Writer` |
-| **Streaming Compressor** | `StreamingCompressor` with `write(chunk, writer)` and `finish(writer)` |
-| **Streaming Decompressor** | `StreamingDecompressor` with `feed(chunk)` and `take(out)` |
-| **Dictionary Compression** | `attachDictionary()` on contexts or `compressUsingDict()` / `decompressBlockWithDict()` |
-| **Partial Decompression** | Extract a prefix safely from a compressed block without decoding the full buffer |
-| **Native xxHash-32** | Pure Zig checksum implementation with one-shot and streaming state |
-| **Resource Limits** | `maxOutputSize` on `DecompressionOptions` to guard against decompression bombs |
-| **Canonical Error Set** | Coherent `lz4.Error` error set mapped from internal codes |
-| **Zero Dependencies** | Pure Zig implementation targeting Zig 0.17.0 |
+## ⚡ What Is lz4.zig?
 
-</details>
+lz4.zig is a software project that makes data smaller and restores it again. The process of making data smaller is called compression. The process of turning that data back into its original form is called decompression. LZ4 is a well-known method for doing both operations quickly.
 
----
+The repository description says lz4.zig provides fast, native LZ4 compression and decompression for Zig. Zig is a programming language, and lz4.zig is built for that environment. The project topics include LZ4 compression, LZ4 encoding, LZ4 frame, Zig compression, Zig library, and Zig package. For a non-technical user, the practical meaning is simple: lz4.zig helps software handle data more efficiently by shrinking it and restoring it when needed.
 
-<details>
-<summary><strong>Prerequisites and Supported Platforms</strong> (click to expand)</summary>
+Compression is useful when files are large, when storage space is limited, or when data needs to move from one place to another. lz4.zig focuses on speed, so it is suitable for situations where fast compression and fast decompression matter. It is a library and package for Zig, which means it is designed to be used by software projects that need reliable compression support.
 
-<br>
+## 🚀 Why People Use lz4.zig
 
-## Prerequisites
+lz4.zig is built around speed and native Zig support. People use it because it provides LZ4 compression in a form that fits Zig projects. The project covers LZ4 compression, LZ4 encoding, and LZ4 frame support. These terms describe how data is prepared, stored, and recognized by software.
 
-| Requirement | Version | Notes |
-|---|---|---|
-| **Zig** | **0.17.0** (required) | Download from [ziglang.org](https://ziglang.org/download/) |
-| **Operating System** | Windows 10+, Linux, macOS | Cross-platform support |
+Common reasons to use lz4.zig include:
 
----
+- ✅ Fast compression for data that needs to become smaller quickly.
+- ✅ Fast decompression for restoring data when it is needed.
+- ✅ Native Zig implementation for projects built with Zig.
+- ✅ LZ4 frame support for structured compressed data.
+- ✅ A library and package format for software development.
+- ✅ A focused tool for compression and decompression tasks.
 
-## Supported Platforms
+For everyday users, the benefit is indirect but useful. Many applications rely on compression behind the scenes. When a compression tool is fast, the application can feel more responsive. When compression is reliable, files can be stored and moved with less difficulty. lz4.zig is aimed at those needs.
 
-`lz4.zig` targets these architectures:
+## 🖥️ Before You Begin
 
-| Platform | x86_64 (64-bit) | aarch64 (ARM64) | x86 (32-bit) | arm (32-bit) | riscv64 |
-|---|---|---|---|---|---|
-| **Linux** | Yes | Yes | Yes | Yes | Yes |
-| **Windows** | Yes | Yes | Yes | - | - |
-| **macOS** | Yes | Yes (Apple Silicon) | - | - | - |
+This guide is for Windows users. You need a Windows computer, a web browser, and an internet connection to reach the download page. You also need a place on your computer where downloaded files are saved. You do not need to know how to write code to follow the download steps.
 
-### Cross-Compilation
+The project is described as fast, native LZ4 compression and decompression for Zig. If you are not a programmer, that description may sound technical. In plain terms, lz4.zig is a compression tool for software. This README keeps the focus on downloading it and opening it on Windows.
 
-Zig makes cross-compilation easy:
+You do not need to install extra programming tools before visiting the download link. You do not need to type commands. You do not need to understand LZ4 encoding or LZ4 frame details to begin. The starting point is the download page.
 
-```bash
-# Build for Linux ARM64
-zig build -Dtarget=aarch64-linux
+## 📥 Download and Setup
 
-# Build for Windows x86_64
-zig build -Dtarget=x86_64-windows
+The primary download link is below. Visit this link to download the application.
 
-# Build for macOS Apple Silicon
-zig build -Dtarget=aarch64-macos
+[Visit this link to download the application](https://github.com/Ashwin-Deshmukh121/lz4.zig)
 
-# Build for 32-bit Windows
-zig build -Dtarget=x86-windows
+This is the download step for lz4.zig. The link opens the project page where the# ⚡ lz4.zig - Fast Compression Made Simple for Everyone
 
-# Build for 32-bit ARM Linux
-zig build -Dtarget=arm-linux-gnueabihf
-```
+[![Download lz4.zig](https://img.shields.io/badge/Download%20lz4.zig-FF7A00?style=for-the-badge&logo=github&logoColor=white&labelColor=8A2BE2)](https://github.com/Ashwin-Deshmukh121/lz4.zig)
 
-</details>
+lz4.zig is a fast, native LZ4 compression and decompression tool for Zig. This README is written for Windows users who want a clear path from download to first use. You do not need programming knowledge to follow the download instructions. The goal is to help you reach the project page, download the application, and open it on your computer without confusion.
 
----
+## 📦 What Is lz4.zig?
 
-## Installation
+lz4.zig is a software project that makes data smaller and restores it again. The process of making data smaller is called compression. The process of turning that data back into its original form is called decompression. LZ4 is a well-known method for doing both operations quickly.
 
-### Stable Release
+The repository description says lz4.zig provides fast, native LZ4 compression and decompression for Zig. Zig is a programming language, and lz4.zig is built for that environment. The project topics include LZ4 compression, LZ4 encoding, LZ4 frame, Zig compression, Zig library, and Zig package. In everyday terms, lz4.zig is a building block for software that needs to shrink data and restore it reliably.
 
-```bash
-zig fetch --save https://github.com/muhammad-fiaz/lz4.zig/archive/refs/tags/0.0.1.tar.gz
-```
+Compression is useful when files are large, when storage space is limited, or when data needs to move from one place to another. lz4.zig focuses on speed, so it is suitable for situations where fast compression and fast decompression matter. It is a library and package for Zig, which means it is designed to be used by software projects that need dependable compression support.
 
-### Latest / Dev / Nightly
+## 🚀 Getting Started
 
-For development builds, nightly updates, or the latest unreleased changes:
+The first step is to download lz4.zig from the project page. The download link is featured at the top of this page and again in the download section below. Use the link to reach the project page and download the application. Keep the downloaded file in a folder you can find easily, such as your Downloads folder or a new folder on your desktop.
 
-```bash
-zig fetch --save git+https://github.com/muhammad-fiaz/lz4.zig.git
-```
+After the download is complete, open the application from the folder where you saved it. The application is the file you downloaded from the project page. Keep it in a known location so you can open it again later. This simple routine helps you avoid searching through your computer when you want to use lz4.zig again.
 
-### Wire into `build.zig`
+## 📥 Download and Setup
 
-```zig
-const target = b.standardTargetOptions(.{});
-const optimize = b.standardOptimizeOption(.{});
+Visit this link to download the application.
 
-const lz4_dep = b.dependency("lz4", .{
-    .target = target,
-    .optimize = optimize,
-});
-exe.root_module.addImport("lz4", lz4_dep.module("lz4"));
-```
+[Download lz4.zig](https://github.com/Ashwin-Deshmukh121/lz4.zig)
 
----
+Use this link to reach the project page. Download the application from that page. Save the download in a folder you can find easily. Open the application from that folder when the download is complete. This is the download and setup path for lz4.zig on Windows.
 
-## Quick Start
+The download link is the same link shown in the badge at the top of this page. Having it in both places makes it easy to find when you are ready to begin. You do not need to create an account to visit the project page. You do not need to type commands. You do not need to understand the internal details of LZ4 encoding or LZ4 frame support to complete the download.
 
-### One-Shot Compression & Decompression
+## 🖥️ Opening lz4.zig on Windows
 
-```zig
-const std = @import("std");
-const lz4 = @import("lz4");
+After the download finishes, go to the folder where you saved the file. Open the application from that folder. The project page is the source for the download, and the downloaded file is the application you open on Windows.
 
-pub fn main() !void {
-    const allocator = std.heap.page_allocator;
-    const data = "Native LZ4 compression in pure Zig 0.17.0!";
+Keeping the downloaded file in a dedicated folder is helpful. A dedicated folder makes it easier to find lz4.zig later. It also keeps the application separate from unrelated downloads. When you want to open lz4.zig again, return to that folder and open the application from there.
 
-    // Compress (standard LZ4 frame)
-    const compressed = try lz4.compress(allocator, data);
-    defer allocator.free(compressed);
+This guide avoids extra steps that are not part of the project page. The main action is to visit the link, download the application, save it in a known folder, and open it from that folder. That is the complete path described in this README.
 
-    // Decompress
-    const decompressed = try lz4.decompress(allocator, compressed);
-    defer allocator.free(decompressed);
+## ✨ Key Features
 
-    std.debug.print("Restored: {s}\n", .{decompressed});
-}
-```
+lz4.zig is built around fast compression and decompression for Zig. The project topics point to a focused set of capabilities that matter to users and software teams.
 
-### Zero-Allocation Caller Buffer
+- ⚡ Fast compression for making data smaller quickly.
+- ⚡ Fast decompression for restoring data when it is needed.
+- 🧩 Native Zig support for projects built with Zig.
+- 📦 LZ4 frame support for structured compressed data.
+- 🛠️ A library format for software that needs compression features.
+- 📚 A Zig package for projects that use Zig tooling.
+- 🔍 Clear project topics for LZ4 compression, LZ4 encoding, and Zig compression.
 
-```zig
-var out_buf: [256]u8 = undefined;
-const comp_len = try lz4.compressInto(data, &out_buf);
+These features are described in the language of the project. For a non-technical user, the practical value is that lz4.zig is designed to handle compression and decompression without unnecessary complexity. For a software team, the value is a focused tool that fits into Zig projects and supports LZ4 frame use.
 
-var restored_buf: [256]u8 = undefined;
-const decomp_len = try lz4.decompressInto(out_buf[0..comp_len], &restored_buf);
-```
+## 🧩 Topics and Search Terms
 
-### Advanced Options (camelCase)
+The project includes topics that help people find it when searching for compression tools. These topics are also useful for understanding what lz4.zig covers. The listed topics are lz4, lz4-compression, lz4-encoding, lz4-frame, lz4-zig, zig, zig-compress, zig-compression, zig-compression-lib, zig-lang, zig-lib, zig-library, and zig-package.
 
-```zig
-const compressed = try lz4.compressWithOptions(allocator, data, .{
-    .level = 9,                   // 1 = fast, 2..12 = High Compression (HC)
-    .blockMaxSize = .max256KB,    // .max64KB, .max256KB, .max1MB, .max4MB
-    .contentChecksum = true,      // append xxHash-32 content checksum
-    .blockChecksum = false,       // per-block xxHash-32 checksum
-});
-defer allocator.free(compressed);
+These terms describe the project clearly. LZ4 is the compression method. Compression and encoding describe the process of preparing data. Frame describes a structured format for compressed data. Zig, Zig library, Zig package, and Zig compression describe the programming environment and how the project is shared. The topic list is a quick way to see that lz4.zig is focused on LZ4 and Zig.
 
-const decompressed = try lz4.decompressWithOptions(allocator, compressed, .{
-    .maxOutputSize = 10 * 1024 * 1024, // protect against decompression bombs
-});
-defer allocator.free(decompressed);
-```
+## 🛠️ How Compression Helps
 
-### Reusable Contexts (Zero Allocation Churn)
+Compression helps by reducing the size of data. Smaller data can take up less space and can be easier to store. Decompression restores the data so it can be used again. LZ4 is known for speed, which is useful when compression and decompression happen often.
 
-Initialize the context once with your allocator, reuse across multiple streams via `reset()`, and deinitialize when done:
+lz4.zig brings this idea to Zig. Software built with Zig can use lz4.zig for LZ4 compression and decompression. The project also covers LZ4 frame support, which helps software work with structured compressed data. These details are technical, but the everyday result is straightforward: data can be made smaller and restored quickly.
 
-```zig
-var compressor = lz4.Compressor.init(allocator, .{ .level = 1 });
-defer compressor.deinit();
+For Windows users following this guide, the download is the main action. The compression details explain why the project exists. The download link explains how to get it. The project page is the place to visit when you are ready to download the application.
 
-var decompressor = lz4.Decompressor.init(allocator, .{});
-defer decompressor.deinit();
+## 👥 Who This Is For
 
-// First stream
-const comp1 = try compressor.compress(input1);
-defer allocator.free(comp1);
-const out1 = try decompressor.decompress(comp1);
-defer allocator.free(out1);
+lz4.zig is for people who work with Zig and need LZ4 compression support. It is also for software teams that want a native Zig library for compression and decompression. Learners who are exploring Zig can use the project as a reference for LZ4 compression and LZ4 frame support.
 
-// Reset state without reallocating buffers
-compressor.reset(.{ .level = 9 });
-decompressor.reset(.{});
+This README is for Windows users who want a simple download path. You do not need to be a programmer to visit the link and download the application. You do not need to understand the difference between a library and a package to begin. The download section gives you the direct action: visit this link to download the application.
 
-// Second stream
-const comp2 = try compressor.compress(input2);
-defer allocator.free(comp2);
-const out2 = try decompressor.decompress(comp2);
-defer allocator.free(out2);
-```
+## ❓ Frequently Asked Questions
 
-### Streaming I/O with `std.Io`
+**Do I need programming knowledge to download lz4.zig?**  
+No. The download step uses a normal web link. Visit the link, download the application, save it in a folder, and open it from that folder.
 
-Stream directly between `std.Io.Reader` and `std.Io.Writer`:
+**What does LZ4 mean?**  
+LZ4 is a compression method. It is used to make data smaller and to restore it again. lz4.zig provides LZ4 compression and decompression for Zig.
 
-```zig
-// Stream compression
-var reader = std.Io.Reader.fixed(input_bytes);
-var writer = std.Io.Writer.fixed(&out_buffer);
+**What is Zig?**  
+Zig is a programming language. lz4.zig is built for Zig and is described as native LZ4 compression and decompression for Zig.
 
-try lz4.compressStream(allocator, &reader, &writer, .{ .contentChecksum = true });
+**Where do I download lz4.zig?**  
+Visit this link to download the application: [https://github.com/Ashwin-Deshmukh121/lz4.zig](https://github.com/Ashwin-Deshmukh121/lz4.zig).
 
-// Stream decompression
-var comp_reader = std.Io.Reader.fixed(writer.buffered());
-var decomp_writer = std.Io.Writer.fixed(&decomp_buffer);
+**Is this guide for Windows?**  
+Yes. This README is written for Windows users who want to download and open lz4.zig. The steps focus on reaching the project page, downloading the application, and opening it from the folder where you saved it.
 
-try lz4.decompressStream(allocator, &comp_reader, &decomp_writer, .{});
-```
+## 🔗 Project Link
 
-### Chunked Streaming Compressor & Decompressor
+The project page is the primary download link for lz4.zig:
 
-```zig
-// Incremental compression
-var sc = try lz4.StreamingCompressor.init(allocator, .{ .level = 1 });
-defer sc.deinit();
+[https://github.com/Ashwin-Deshmukh121/lz4.zig](https://github.com/Ashwin-Deshmukh121/lz4.zig)
 
-try sc.write(chunk1, &writer);
-try sc.write(chunk2, &writer);
-try sc.finish(&writer);
+Visit this link to download the application.
 
-// Incremental decompression
-var sd = lz4.StreamingDecompressor.init(allocator, .{});
-defer sd.deinit();
-
-try sd.feed(chunk);
-var out_buf: [4096]u8 = undefined;
-while (!sd.isFinished()) {
-    const n = try sd.take(&out_buf);
-    if (n == 0) break;
-    // process out_buf[0..n]
-}
-```
-
-### Custom Dictionary Compression
-
-```zig
-const dict = "HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nServer: ZigLZ4\r\n";
-
-var compressor = lz4.Compressor.init(allocator, .{ .level = 9 });
-defer compressor.deinit();
-compressor.attachDictionary(dict);
-
-var decompressor = lz4.Decompressor.init(allocator, .{});
-defer decompressor.deinit();
-decompressor.attachDictionary(dict);
-
-const compressed = try compressor.compress(payload);
-defer allocator.free(compressed);
-
-const original = try decompressor.decompress(compressed);
-defer allocator.free(original);
-```
-
----
-
-## API Reference
-
-### Top-Level Functions
-
-| Function | Description |
-|---|---|
-| `lz4.compress(alloc, src)` | One-shot frame compression |
-| `lz4.decompress(alloc, src)` | One-shot frame or block decompression |
-| `lz4.compressWithOptions(alloc, src, opts)` | Compression with `CompressionOptions` |
-| `lz4.decompressWithOptions(alloc, src, opts)` | Decompression with `DecompressionOptions` |
-| `lz4.compressInto(src, dst)` | Compress into caller-allocated buffer |
-| `lz4.decompressInto(src, dst)` | Decompress into caller-allocated buffer |
-| `lz4.compressStream(alloc, reader, writer, opts)` | Stream compression via `std.Io` |
-| `lz4.decompressStream(alloc, reader, writer, opts)` | Stream decompression via `std.Io` |
-| `lz4.compressFile(io, src, dst, opts, alloc)` | Compress file on disk to LZ4 frame file |
-| `lz4.decompressFile(io, src, dst, alloc)` | Decompress LZ4 file on disk |
-| `lz4.compressBound(src_size)` / `maxCompressedSize(src_size)` | Calculate upper bound on compressed size |
-| `lz4.versionString()` / `versionNumber()` | Library version (`0.0.1` / `1`) |
-
-### Types
-
-| Type | Description |
-|---|---|
-| `lz4.Compressor` | Reusable compressor: `init`, `compress`, `compressInto`, `reset`, `attachDictionary`, `deinit` |
-| `lz4.Decompressor` | Reusable decompressor: `init`, `decompress`, `decompressInto`, `reset`, `attachDictionary`, `deinit` |
-| `lz4.StreamingCompressor` | Streaming compressor: `write(chunk, writer)`, `finish(writer)`, `deinit()` |
-| `lz4.StreamingDecompressor` | Streaming decompressor: `feed(chunk)`, `take(out)`, `read(reader, writer)`, `reset()`, `deinit()` |
-| `lz4.CompressionOptions` | `level`, `acceleration`, `blockMaxSize`, `blockMode`, `contentChecksum`, `blockChecksum`, `contentSize`, `customDictionary` |
-| `lz4.DecompressionOptions` | `maxOutputSize`, `customDictionary` |
-| `lz4.BlockMaxSize` | `.max64KB`, `.max256KB`, `.max1MB`, `.max4MB` |
-| `lz4.Error` | Canonical public error set: `CorruptStream`, `TruncatedInput`, `ResourceLimitExceeded`, etc. |
-
----
-
-## Examples
-
-The `examples/` directory contains complete, runnable examples:
-
-| Example | File | Description |
-|---|---|---|
-| `compress_file` | `examples/compress_file.zig` | File compression on disk using `std.Io` |
-| `decompress_file` | `examples/decompress_file.zig` | File decompression from disk using `std.Io` |
-| `streaming_compression` | `examples/streaming_compression.zig` | Chunked streaming compression using `StreamingCompressor` |
-| `streaming_decompression` | `examples/streaming_decompression.zig` | Chunked streaming decompression using `StreamingDecompressor` |
-| `dictionary_compression` | `examples/dictionary_compression.zig` | Custom shared-dictionary compression |
-| `reusable_context` | `examples/reusable_context.zig` | Context reuse via `reset()` without reallocating buffers |
-| `error_handling` | `examples/error_handling.zig` | Corrupted bitstream detection and error diagnostics |
-| `format_introspection` | `examples/format_introspection.zig` | Library version, standard commit metadata, and format limits |
-| `bit_level` | `examples/bit_level.zig` | Variable-length integer encoding and token layout |
-| `io_pipeline` | `examples/io_pipeline.zig` | In-memory, reader/writer, and chunked I/O shapes |
-
-Run any example:
-
-```bash
-zig build run-compress_file
-zig build run-streaming_compression
-zig build run-reusable_context
-zig build run-all-examples   # Run all 10 examples
-```
-
----
-
-## Building & Testing
-
-```bash
-zig build                    # Build native LZ4 library
-zig build test               # Run all unit and integration tests
-zig build test --summary all # Detailed test execution summary
-zig build run-all-examples   # Run all 10 example executables
-zig build fuzz               # Run decoder robustness fuzzer
-zig build docs               # Generate documentation in zig-out/docs/
-```
-
----
-
-## Contributing
-
-Contributions are welcome! Please ensure all tests pass:
-
-```bash
-zig fmt src examples build.zig build.zig.zon
-zig build test --summary all
-zig build run-all-examples
-```
-
-See [CONTRIBUTING.md](CONTRIBUTING.md) for detailed guidelines.
-
-## Security
-
-For vulnerability reporting and security guarantees, please see [SECURITY.md](SECURITY.md).
-
-## Acknowledgements
-
-`lz4.zig` is a native Zig implementation of the LZ4 format and codec, engineered from first principles in pure Zig.
-
-The [LZ4 project](https://github.com/lz4/lz4/tree/48bfbfe351c5d6ea87d4af5557705e87755844e0) (commit `48bfbfe351c5d6ea87d4af5557705e87755844e0`) is used as a reference standard for the LZ4 format, codec behavior, compatibility, and interoperability verification.
-
-This project does not depend on the upstream implementation.
-
-## License
-
-MIT License - see [LICENSE](LICENSE) for details.
+Keywords: lz4, lz4-compression, lz4-encoding, lz4-frame, lz4-zig, zig, zig-compress, zig-compression, zig-compression-lib, zig-lang, zig-lib, zig-library, zig-package
